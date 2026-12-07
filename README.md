@@ -53,6 +53,6 @@ shows a ★ beside these models in the member's own model list, plus a small car
 - Up to 5 picks per shop, in your order; the small green "Best Pick" block at the top of the member's model picker shows the first 3
   that the member's list really has.
 - `name`: put the model id again (Consoles before r4 show it and skip a pick without it) · `why` ≤ 160 · up to 3 `tags`. Everything shows as
-  plain text. The picker shows the model and the **first tag** as a small label (keep it to a word or two); `why` shows when the member
-  points at the row on a computer.
+  plain text. The picker shows the model and the **first tag** as a small label (keep it to a word or two); `why` shows only when the member
+  points at the row on a computer — phones never show it, so give every pick one short tag (like `คิดสูง·ไว`).
 - `generic`: picks for a shop that is not listed (empty = no Best Pick block there; the search box still works).
