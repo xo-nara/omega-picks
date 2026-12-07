@@ -1,7 +1,7 @@
 {
   "v": 1,
   "updated": "2026-12-08",
-  "rev": 1,
+  "rev": 2,
   "shops": [
     {
       "id": "dahlia",
@@ -19,7 +19,13 @@
           "why": {
             "th": "มีแรงคิดสูง/ตอบไว",
             "en": "High reasoning / fast replies"
-          }
+          },
+          "tags": [
+            {
+              "th": "คิดสูง·ไว",
+              "en": "High reasoning · fast"
+            }
+          ]
         },
         {
           "id": "[ONE][ent]gemini-4-argon-medium",
@@ -27,7 +33,13 @@
           "why": {
             "th": "มีแรงคิดปานกลาง",
             "en": "Medium reasoning"
-          }
+          },
+          "tags": [
+            {
+              "th": "คิดกลาง",
+              "en": "Medium reasoning"
+            }
+          ]
         }
       ]
     }
