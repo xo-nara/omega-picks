@@ -12,8 +12,9 @@ if (!/^\d{4}-\d{2}-\d{2}$/u.test(String(data.updated ?? ''))) problems.push('"up
 const TAG = /^\s*\[[^\][]{1,24}\]\s*$/u;
 const pick = (p, where) => {
     if (!p || typeof p !== 'object') return problems.push(`${where}: a pick must be an object`);
-    if (!String(p.id ?? '').trim()) problems.push(`${where}: "id" is missing (the model id without the shop tag and the price, e.g. gemini-4-neon-high)`);
-    if (!String(p.name ?? '').trim()) problems.push(`${where}: "name" is missing (what members read, e.g. Gemini 4 Neon · High)`);
+    if (!String(p.id ?? '').trim()) problems.push(`${where}: "id" is missing (the model id as members see it, e.g. [ONE][as逆]gemini-4-hydrogen-high — a price at the end does not matter)`);
+    // since r4 the row shows the member's own model id; "name" is only read by Consoles before r4 (2.0.191 · 1.0.108 · 1.0.86) — keep it = the id
+    if (!String(p.name ?? '').trim()) problems.push(`${where}: "name" is missing (Consoles before r4 skip the pick without it — put the model id there)`);
     if (String(p.name ?? '').length > 60) problems.push(`${where}: "name" is longer than 60 characters (the Console cuts it)`);
     for (const k of ['th', 'en']) if (String(p.why?.[k] ?? '').length > 160) problems.push(`${where}: why.${k} is longer than 160 characters (the Console cuts it)`);
     if (Array.isArray(p.tags) && p.tags.length > 3) problems.push(`${where}: more than 3 tags (the Console shows 3)`);
@@ -25,9 +26,11 @@ shops.forEach((s, i) => {
     const where = `shop ${i + 1} (${s?.name ?? s?.id ?? '?'})`;
     if (!/^[a-z0-9-]{1,32}$/u.test(String(s?.id ?? '').toLowerCase())) problems.push(`${where}: "id" must be short letters / digits / - (e.g. fah)`);
     if (!String(s?.name ?? '').trim()) problems.push(`${where}: "name" is missing`);
-    const tags = Array.isArray(s?.tags) ? s.tags : [], hosts = Array.isArray(s?.hosts) ? s.hosts : [];
+    const tags = Array.isArray(s?.tags) ? s.tags : [], hosts = Array.isArray(s?.hosts) ? s.hosts : [], endpoints = Array.isArray(s?.endpoints) ? s.endpoints : [];
     for (const tag of tags) if (!TAG.test(String(tag))) problems.push(`${where}: tag ${JSON.stringify(tag)} must look like [FAH] (the bracket tag in front of the shop's model ids)`);
-    if (!tags.length && !hosts.length) problems.push(`${where}: needs "tags" (like ["[FAH]"]) or "hosts" (like ["api.shop.example"]) — the Console finds the shop by them`);
+    for (const e of endpoints) { try { new URL(/^[a-z][a-z0-9+.-]*:\/\//iu.test(String(e)) ? String(e) : `https://${e}`); } catch { problems.push(`${where}: endpoint ${JSON.stringify(e)} is not an address (like https://dahlia.popkoproxyhub.com/v1)`); } }
+    if (!tags.length && !hosts.length && !endpoints.length) problems.push(`${where}: needs "endpoints" (like ["https://dahlia.popkoproxyhub.com/v1"]), "tags" (like ["[FAH]"]) or "hosts" — the Console finds the shop by them`);
+    if (endpoints.length && !hosts.length && !tags.length) problems.push(`${where}: add "hosts" too (the host of each endpoint) — Consoles before r4 find the shop only by tags / hosts`);
     const picks = Array.isArray(s?.picks) ? s.picks : [];
     if (!picks.length) problems.push(`${where}: no "picks"`);
     if (picks.length > 5) problems.push(`${where}: more than 5 picks (the Console shows the first 3 the member's list has)`);

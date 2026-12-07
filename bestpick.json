@@ -1,6 +1,25 @@
 {
   "v": 1,
-  "updated": "2026-12-06",
-  "shops": [],
+  "updated": "2026-12-08",
+  "shops": [
+    {
+      "id": "dahlia",
+      "name": "Dahlia (Xia)",
+      "endpoints": ["https://dahlia.popkoproxyhub.com/v1"],
+      "hosts": ["dahlia.popkoproxyhub.com"],
+      "picks": [
+        {
+          "id": "[ONE][as逆]gemini-4-hydrogen-high",
+          "name": "[ONE][as逆]gemini-4-hydrogen-high",
+          "why": { "th": "มีแรงคิดสูง/ตอบไว", "en": "High reasoning / fast replies" }
+        },
+        {
+          "id": "[ONE][ent]gemini-4-argon-medium",
+          "name": "[ONE][ent]gemini-4-argon-medium",
+          "why": { "th": "มีแรงคิดปานกลาง", "en": "Medium reasoning" }
+        }
+      ]
+    }
+  ],
   "generic": []
 }
