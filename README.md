@@ -9,7 +9,8 @@ shows a ★ beside these models in the member's own model list, plus a small car
 ## How to change the picks
 
 1. Open `bestpick.json` → the pencil (Edit) → change it → **Commit changes**.
-2. Set `"updated"` to today's date (it shows as "อัปเดต 6 ธ.ค." on the card).
+2. Set `"updated"` to today's date (it shows as "อัปเดต 6 ธ.ค." on the card). A second edit on the same day: add 1 to `"rev"`.
+   (Consoles keep the newest copy they have seen: a cache that still serves an older file — raw ~5 min, jsDelivr up to 12 h — is not used.)
 3. The check (Actions tab) turns green when the Console can read everything; a red ✗ lists what it would skip.
    A broken file never breaks the Console: members keep the last good list.
 
@@ -19,6 +20,7 @@ shows a ★ beside these models in the member's own model list, plus a small car
 {
   "v": 1,
   "updated": "2026-12-06",
+  "rev": 0,
   "shops": [
     {
       "id": "fah",

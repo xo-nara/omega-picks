@@ -9,6 +9,7 @@ try { data = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (error) { consol
 if (fs.statSync(file).size > 65536) problems.push('the file is over 64 KB (the Console stops reading at 64 KB)');
 if (!data || typeof data !== 'object' || Array.isArray(data)) { console.error('✗ the file must be one JSON object'); process.exit(1); }
 if (!/^\d{4}-\d{2}-\d{2}$/u.test(String(data.updated ?? ''))) problems.push('"updated" should be a date like 2026-12-06');
+if (data.rev !== undefined && !(Number.isInteger(data.rev) && data.rev >= 0)) problems.push('"rev" should be a whole number (0, 1, 2 … — add 1 for a second edit on the same day)');
 const TAG = /^\s*\[[^\][]{1,24}\]\s*$/u;
 const pick = (p, where) => {
     if (!p || typeof p !== 'object') return problems.push(`${where}: a pick must be an object`);
