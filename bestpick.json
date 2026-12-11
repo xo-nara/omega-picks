@@ -1,7 +1,7 @@
 {
   "v": 1,
   "updated": "2026-12-11",
-  "rev": 0,
+  "rev": 1,
   "shops": [
     {
       "id": "dahlia",
@@ -68,8 +68,8 @@
           ]
         },
         {
-          "id": "[MD]-[NoCut-1]-gemini-4-carbon-high-[3.42]",
-          "name": "[MD]-[NoCut-1]-gemini-4-carbon-high-[3.42]",
+          "id": "[MD]-[NoCut-1]-gemini-4-neon-high-[0.81]",
+          "name": "[MD]-[NoCut-1]-gemini-4-neon-high-[0.81]",
           "why": {
             "th": "มีแรงคิดสูง",
             "en": "High reasoning"
@@ -82,8 +82,22 @@
           ]
         },
         {
-          "id": "[MD]-[NoCut-1]-gemini-4-neon-high-[0.81]",
-          "name": "[MD]-[NoCut-1]-gemini-4-neon-high-[0.81]",
+          "id": "[FAH]-gemini-4-hydrogen-xhigh-[0.48]",
+          "name": "[FAH]-gemini-4-hydrogen-xhigh-[0.48]",
+          "why": {
+            "th": "มีแรงคิดสูงมาก",
+            "en": "Very high reasoning"
+          },
+          "tags": [
+            {
+              "th": "คิดสูงมาก",
+              "en": "Very high reasoning"
+            }
+          ]
+        },
+        {
+          "id": "[FAH]-gemini-4-carbon-high-[1.38]",
+          "name": "[FAH]-gemini-4-carbon-high-[1.38]",
           "why": {
             "th": "มีแรงคิดสูง",
             "en": "High reasoning"
