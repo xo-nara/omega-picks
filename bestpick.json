@@ -1,7 +1,7 @@
 {
   "v": 1,
-  "updated": "2026-12-08",
-  "rev": 2,
+  "updated": "2026-12-11",
+  "rev": 0,
   "shops": [
     {
       "id": "dahlia",
@@ -38,6 +38,60 @@
             {
               "th": "คิดกลาง",
               "en": "Medium reasoning"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rvlconnect",
+      "name": "RVL CONNECT",
+      "endpoints": [
+        "https://shop.rvlconnect.com/v1"
+      ],
+      "hosts": [
+        "shop.rvlconnect.com"
+      ],
+      "picks": [
+        {
+          "id": "[FAH]-gemini-4-neon-xhigh-[1.06]",
+          "name": "[FAH]-gemini-4-neon-xhigh-[1.06]",
+          "why": {
+            "th": "มีแรงคิดสูงมาก",
+            "en": "Very high reasoning"
+          },
+          "tags": [
+            {
+              "th": "คิดสูงมาก",
+              "en": "Very high reasoning"
+            }
+          ]
+        },
+        {
+          "id": "[MD]-[NoCut-1]-gemini-4-carbon-high-[3.42]",
+          "name": "[MD]-[NoCut-1]-gemini-4-carbon-high-[3.42]",
+          "why": {
+            "th": "มีแรงคิดสูง",
+            "en": "High reasoning"
+          },
+          "tags": [
+            {
+              "th": "คิดสูง",
+              "en": "High reasoning"
+            }
+          ]
+        },
+        {
+          "id": "[MD]-[NoCut-1]-gemini-4-neon-high-[0.81]",
+          "name": "[MD]-[NoCut-1]-gemini-4-neon-high-[0.81]",
+          "why": {
+            "th": "มีแรงคิดสูง",
+            "en": "High reasoning"
+          },
+          "tags": [
+            {
+              "th": "คิดสูง",
+              "en": "High reasoning"
             }
           ]
         }
