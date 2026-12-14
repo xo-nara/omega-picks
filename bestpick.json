@@ -1,7 +1,7 @@
 {
   "v": 1,
   "updated": "2026-12-14",
-  "rev": 1,
+  "rev": 2,
   "shops": [
     {
       "id": "dahlia",
@@ -64,6 +64,23 @@
       "limits": [
         {
           "prefix": "[次]",
+          "input": 64000
+        }
+      ],
+      "picks": []
+    },
+    {
+      "id": "rose",
+      "name": "Rose",
+      "endpoints": [
+        "https://rose.popkoproxyhub.com/v1"
+      ],
+      "hosts": [
+        "rose.popkoproxyhub.com"
+      ],
+      "limits": [
+        {
+          "prefix": "[B]",
           "input": 64000
         }
       ],
