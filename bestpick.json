@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updated": "2026-12-11",
+  "updated": "2026-12-14",
   "rev": 1,
   "shops": [
     {
@@ -11,6 +11,15 @@
       ],
       "hosts": [
         "dahlia.popkoproxyhub.com"
+      ],
+      "limits": [
+        {
+          "prefix": "[ONE]",
+          "except": [
+            "[ONE]["
+          ],
+          "input": 64000
+        }
       ],
       "picks": [
         {
@@ -42,6 +51,23 @@
           ]
         }
       ]
+    },
+    {
+      "id": "orchid",
+      "name": "Orchid",
+      "endpoints": [
+        "https://orchid.popkoproxyhub.com/v1"
+      ],
+      "hosts": [
+        "orchid.popkoproxyhub.com"
+      ],
+      "limits": [
+        {
+          "prefix": "[次]",
+          "input": 64000
+        }
+      ],
+      "picks": []
     },
     {
       "id": "rvlconnect",

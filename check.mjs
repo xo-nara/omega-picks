@@ -33,10 +33,22 @@ shops.forEach((s, i) => {
     if (!tags.length && !hosts.length && !endpoints.length) problems.push(`${where}: needs "endpoints" (like ["https://dahlia.popkoproxyhub.com/v1"]), "tags" (like ["[FAH]"]) or "hosts" — the Console finds the shop by them`);
     if (endpoints.length && !hosts.length && !tags.length) problems.push(`${where}: add "hosts" too (the host of each endpoint) — Consoles before r4 find the shop only by tags / hosts`);
     const picks = Array.isArray(s?.picks) ? s.picks : [];
-    if (!picks.length) problems.push(`${where}: no "picks"`);
+    // limits (Console E935+): how long a prompt a route of this shop takes — see README "Context limits"
+    const limits = s?.limits;
+    if (limits !== undefined && !Array.isArray(limits)) problems.push(`${where}: "limits" must be a list (or leave it out)`);
+    (Array.isArray(limits) ? limits : []).forEach((x, k) => {
+        const at = `${where} · limit ${k + 1}`;
+        if (!x || typeof x !== 'object' || Array.isArray(x)) return problems.push(`${at}: a limit must be an object like {"prefix": "[次]", "input": 64000}`);
+        if (!(Number.isInteger(x.input) && x.input >= 8000 && x.input <= 2000000)) problems.push(`${at}: "input" must be a whole number of tokens from 8000 to 2000000 (the longest prompt the route takes)`);
+        if (x.prefix !== undefined && typeof x.prefix !== 'string') problems.push(`${at}: "prefix" must be text like "[次]" ("" or no prefix = every model of the shop)`);
+        if (String(x.prefix ?? '').length > 40) problems.push(`${at}: "prefix" is longer than 40 characters`);
+        if (x.except !== undefined && !(Array.isArray(x.except) && x.except.every(e => typeof e === 'string' && e && e.length <= 40))) problems.push(`${at}: "except" must be a list of model id beginnings like ["[ONE]["]`);
+    });
+    if (Array.isArray(limits) && limits.length > 8) problems.push(`${where}: more than 8 limits (the Console reads 8)`);
+    if (!picks.length && !Array.isArray(limits)) problems.push(`${where}: no "picks" (a shop needs picks, or "limits")`);
     if (picks.length > 5) problems.push(`${where}: more than 5 picks (the Console shows the first 3 the member's list has)`);
     picks.forEach((p, k) => pick(p, `${where} · pick ${k + 1}`));
 });
 (Array.isArray(data.generic) ? data.generic : []).forEach((p, k) => pick(p, `generic pick ${k + 1}`));
 if (problems.length) { for (const p of problems) console.error(`✗ ${p}`); process.exit(1); }
-console.log(`✓ ${file}: ${shops.length} shop(s), ${shops.reduce((n, s) => n + (s.picks?.length ?? 0), 0)} pick(s) — the Console will read all of it`);
+console.log(`✓ ${file}: ${shops.length} shop(s), ${shops.reduce((n, s) => n + (s.picks?.length ?? 0), 0)} pick(s), ${shops.reduce((n, s) => n + (Array.isArray(s.limits) ? s.limits.length : 0), 0)} limit(s) — the Console will read all of it`);

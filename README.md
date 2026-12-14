@@ -14,6 +14,27 @@ shows a ★ beside these models in the member's own model list, plus a small car
 3. The check (Actions tab) turns green when the Console can read everything; a red ✗ lists what it would skip.
    A broken file never breaks the Console: members keep the last good list.
 
+## Context limits (Console 2.0.200 / 1.0.114 / 1.0.92 and later)
+
+Some routes cut a long prompt from the front: the model then sees only the end of it and replies that "the message was cut at the
+start". For those routes the Console builds the prompt smaller **for that send only** — the member's own Context Size never changes.
+
+```json
+"limits": [ { "prefix": "[ONE]", "except": ["[ONE]["], "input": 64000 } ]
+```
+
+- `input` — the longest prompt (tokens) the route takes, 8000 – 2000000. The Console adds the reply length the preset keeps on top
+  (Omega 4.0 keeps 65,536), so with 64000 Omega 4.0 builds its prompt with a Context of 129,536 and leaves out the oldest chat.
+- `prefix` — the models it is for: their id starts with this (`"[次]"`). Leave it out or `""` = every model of the shop.
+  Upper / lower case and full-width brackets (`［次］`) do not matter.
+- `except` — model ids that start with one of these are not limited: `["[ONE]["]` keeps `[ONE][as逆]…` · `[ONE][ent]…` · `[ONE][官逆]…`
+  out while a bare `[ONE]gemini-…` is limited.
+- The first rule that fits a model is used. A shop may have limits and no picks (Orchid).
+- `"limits": []` = no limit for that shop. Leave the field out = the Console's own default for that shop (it ships the same two rules
+  as this file, so members are covered before their Console reads the list).
+- The member sees one short note the first time a send is limited. To find the right number: in the reply that came out cut, "AI
+  เห็นอะไร" shows how many tokens were sent — set `input` below that.
+
 ## The format
 
 ```json
