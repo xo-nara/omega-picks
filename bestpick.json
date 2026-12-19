@@ -1,7 +1,7 @@
 {
   "v": 1,
-  "updated": "2026-12-14",
-  "rev": 2,
+  "updated": "2026-12-19",
+  "rev": 0,
   "shops": [
     {
       "id": "dahlia",
@@ -18,6 +18,10 @@
           "except": [
             "[ONE]["
           ],
+          "input": 64000
+        },
+        {
+          "prefix": "[ONE][官逆]gemini-4",
           "input": 64000
         }
       ],
